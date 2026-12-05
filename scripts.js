@@ -1071,3 +1071,73 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     buildHasinahReturns();
   }
 })();
+
+/* Zid page editor flattens HTML; restore structure from its saved headings. */
+(function () {
+  function arrangeHasinahReturns() {
+    if (document.querySelector('.hasinah-returns-page')) return;
+    if (decodeURIComponent(location.pathname).indexOf('إرجاع-واستبدال-الطلبات') === -1) return;
+    var content = document.querySelector('main .blog-text');
+    if (!content) return;
+    var headings = Array.prototype.slice.call(content.querySelectorAll(':scope > h3')).filter(function (heading) {
+      return !!heading.querySelector('a[href^="#hasinah-returns-"]');
+    });
+    var title = content.querySelector(':scope > h1');
+    if (!title || !headings.length) return;
+    var intro = title.nextElementSibling;
+    var page = document.createElement('div');
+    page.className = 'hasinah-returns-page';
+    page.dir = 'rtl';
+    content.insertBefore(page, title);
+    var header = document.createElement('div');
+    header.className = 'hasinah-returns-header';
+    header.appendChild(title);
+    if (intro && intro.tagName === 'P') header.appendChild(intro);
+    page.appendChild(header);
+    headings.forEach(function (heading, index) {
+      var nextHeading = headings[index + 1] || null;
+      var section = document.createElement('div');
+      section.className = 'hasinah-returns-section';
+      section.id = 'hasinah-returns-' + index;
+      content.insertBefore(section, heading);
+      var trigger = heading.querySelector('a');
+      heading.className = 'hasinah-returns-heading';
+      trigger.className = 'hasinah-returns-trigger';
+      trigger.href = '#' + section.id;
+      trigger.removeAttribute('target');
+      trigger.setAttribute('aria-controls', 'hasinah-returns-body-' + index);
+      trigger.setAttribute('aria-expanded', 'false');
+      var label = trigger.lastChild;
+      if (label && label.nodeType === 3 && label.textContent.endsWith('＋')) {
+        label.textContent = label.textContent.slice(0, -1);
+        var plus = document.createElement('span');
+        plus.className = 'hasinah-returns-toggle';
+        plus.setAttribute('aria-hidden', 'true');
+        plus.textContent = '＋';
+        trigger.appendChild(plus);
+      }
+      section.appendChild(heading);
+      var body = document.createElement('div');
+      body.className = 'hasinah-returns-body';
+      body.id = 'hasinah-returns-body-' + index;
+      section.appendChild(body);
+      var node = section.nextSibling;
+      while (node && node !== nextHeading) {
+        var following = node.nextSibling;
+        if ((node.nodeType === 3 && !node.textContent.trim()) || (node.nodeType === 1 && node.tagName === 'P' && !node.textContent.trim())) node.remove();
+        else body.appendChild(node);
+        node = following;
+      }
+      page.appendChild(section);
+      trigger.addEventListener('click', function (event) {
+        event.preventDefault();
+        var open = section.classList.toggle('is-open');
+        trigger.setAttribute('aria-expanded', String(open));
+      });
+    });
+    Array.prototype.slice.call(content.querySelectorAll(':scope > p')).forEach(function (p) { if (!p.textContent.trim()) p.remove(); });
+    page.classList.add('is-ready');
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arrangeHasinahReturns);
+  else arrangeHasinahReturns();
+})();
