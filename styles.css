@@ -435,3 +435,17 @@ main .blog-text .hasinah-returns-header{margin:0 0 18px;padding:0;border:0;borde
 main .blog-text .hasinah-returns-header h1{margin:0 0 2px!important;color:#681c42;font-size:clamp(26px,3vw,36px);font-weight:800;line-height:1.5;text-align:center}
 main .blog-text .hasinah-returns-header p{margin:0!important;color:#5b4c52;font-size:14px!important;line-height:1.5!important;text-align:center}
 @media(max-width:767px){main .blog-text:has(.hasinah-returns-page){padding-top:24px}main .blog-text .hasinah-returns-header{margin-bottom:16px}main .blog-text .hasinah-returns-header h1{font-size:25px}main .blog-text .hasinah-returns-header p{font-size:14px!important}}
+
+
+/* Product size choices stay on one line; extra choices scroll horizontally. */
+.product-form ul.product-card-opt-list--colors{display:flex!important;flex-wrap:nowrap!important;align-items:center;justify-content:flex-start;gap:6px;width:100%;max-width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;white-space:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#c9b8be transparent}
+.product-form ul.product-card-opt-list--colors>li{flex:0 0 auto!important;white-space:nowrap;min-width:28px;text-align:center}
+
+/* Product specifications expand below their heading. */
+.hasinah-product-specifications{display:block;position:relative;max-width:100%;overflow:visible;overflow-anchor:none}
+.hasinah-product-specifications>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;list-style:none;cursor:pointer}
+.hasinah-product-specifications>summary::-webkit-details-marker{display:none}
+.hasinah-product-specifications>summary::marker{content:''}
+.hasinah-product-specifications>summary::after{content:'⌄';display:inline-block;flex:none;color:#681c42;font-size:22px;line-height:1;transition:transform .2s ease}
+.hasinah-product-specifications[open]>summary::after{transform:rotate(180deg)}
+.hasinah-product-specifications>.hasinah-product-specifications-content{position:static!important;inset:auto!important;max-width:100%;clear:both}
