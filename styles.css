@@ -428,3 +428,10 @@ main .hasinah-returns-page.is-ready .hasinah-returns-section.is-open .hasinah-re
 main .blog-text .hasinah-returns-page .hasinah-returns-heading{margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important}
 main .blog-text .hasinah-returns-page .hasinah-returns-body p{margin:0 0 14px!important}
 main .blog-text .hasinah-returns-page .hasinah-returns-body li{margin:7px 0!important}
+
+/* Match the compact heading of the privacy policy page. */
+main .blog-text:has(.hasinah-returns-page){padding-top:62px}
+main .blog-text .hasinah-returns-header{margin:0 0 18px;padding:0;border:0;border-radius:0;background:transparent}
+main .blog-text .hasinah-returns-header h1{margin:0 0 2px!important;color:#681c42;font-size:clamp(26px,3vw,36px);font-weight:800;line-height:1.5;text-align:center}
+main .blog-text .hasinah-returns-header p{margin:0!important;color:#5b4c52;font-size:14px!important;line-height:1.5!important;text-align:center}
+@media(max-width:767px){main .blog-text:has(.hasinah-returns-page){padding-top:24px}main .blog-text .hasinah-returns-header{margin-bottom:16px}main .blog-text .hasinah-returns-header h1{font-size:25px}main .blog-text .hasinah-returns-header p{font-size:14px!important}}
