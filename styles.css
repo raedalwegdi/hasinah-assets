@@ -495,3 +495,7 @@ body[data-template="product_details"] .hasina-sf-v3-title,
 body[data-template="product_details"] #product-variants-options .product-card-opt-row>div>label::after,
 body[data-template="product_details"] .quantity-add-cart.column--quantity>label,
 body[data-template="product_details"] .hasinah-product-specifications>summary{color:#000!important}
+
+/* Match add-to-cart text with the product headings. */
+body[data-template="product_details"] button.btn-add-to-cart,
+body[data-template="product_details"] button.btn-add-to-cart .btn-add-to-cart-label{font-size:22px!important;font-weight:800!important}
