@@ -489,3 +489,9 @@ body[data-template="product_details"] .hasina-sf-v3-title,
 body[data-template="product_details"] #product-variants-options .product-card-opt-row>div>label::after,
 body[data-template="product_details"] .quantity-add-cart.column--quantity>label,
 body[data-template="product_details"] .hasinah-product-specifications>summary{font-size:22px!important;font-weight:800!important}
+
+/* Keep all four product section headings black. */
+body[data-template="product_details"] .hasina-sf-v3-title,
+body[data-template="product_details"] #product-variants-options .product-card-opt-row>div>label::after,
+body[data-template="product_details"] .quantity-add-cart.column--quantity>label,
+body[data-template="product_details"] .hasinah-product-specifications>summary{color:#000!important}
