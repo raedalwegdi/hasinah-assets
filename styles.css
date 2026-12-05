@@ -453,3 +453,6 @@ main .blog-text .hasinah-returns-header p{margin:0!important;color:#5b4c52;font-
 /* The product form uses an ID, so target the actual Zid variant container. */
 #product-variants-options ul.product-card-opt-list--colors{display:flex!important;flex-wrap:nowrap!important;align-items:center;justify-content:flex-start;gap:6px;width:100%;max-width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;white-space:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#c9b8be transparent}
 #product-variants-options ul.product-card-opt-list--colors>li{flex:0 0 auto!important;white-space:nowrap;min-width:28px;text-align:center}
+
+/* Long specifications need a normal-flow product column to stay below the heading. */
+.products-details .col-product-info:has(.hasinah-product-specifications){position:relative!important;top:auto!important;overflow:visible!important;overflow-anchor:none}
