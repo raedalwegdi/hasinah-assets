@@ -499,3 +499,7 @@ body[data-template="product_details"] .hasinah-product-specifications>summary{co
 /* Match add-to-cart text with the product headings. */
 body[data-template="product_details"] button.btn-add-to-cart,
 body[data-template="product_details"] button.btn-add-to-cart .btn-add-to-cart-label{font-size:22px!important;font-weight:800!important}
+
+/* Show each product option label as entered in Zid, regardless of its wording. */
+body[data-template="product_details"] #product-variants-options .product-card-opt-row>div>label{font-size:22px!important;font-weight:800!important;color:#000!important;line-height:1.5!important;white-space:normal!important}
+body[data-template="product_details"] #product-variants-options .product-card-opt-row>div>label::after{content:none!important;display:none!important}
