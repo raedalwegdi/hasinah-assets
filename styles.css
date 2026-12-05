@@ -483,3 +483,9 @@ main .blog-text .hasinah-returns-header p{margin:0!important;color:#5b4c52;font-
 body[data-template="product_details"] #product-variants-options .product-card-opt-row>div>label::after,
 body[data-template="product_details"] .quantity-add-cart.column--quantity>label,
 body[data-template="product_details"] .hasinah-product-specifications>summary{font-size:17px!important;font-weight:800!important}
+
+/* Product section headings: 22px bold on every screen. */
+body[data-template="product_details"] .hasina-sf-v3-title,
+body[data-template="product_details"] #product-variants-options .product-card-opt-row>div>label::after,
+body[data-template="product_details"] .quantity-add-cart.column--quantity>label,
+body[data-template="product_details"] .hasinah-product-specifications>summary{font-size:22px!important;font-weight:800!important}
