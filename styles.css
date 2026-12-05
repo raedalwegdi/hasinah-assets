@@ -281,3 +281,104 @@ main .blog-text:has(iframe):not([data-hasinah-policy-layout="ready"]) {
     font-size: 15px !important;
   }
 }
+
+/* Privacy and usage policy page. Scoped so other footer pages keep their current layout. */
+main section.blog:has(.blog-text[data-hasinah-page="privacy"]) .blog-title {
+  box-sizing: border-box;
+  max-width: 960px;
+  margin: 36px auto 24px !important;
+  padding: 0 20px;
+  text-align: center;
+}
+main section.blog:has(.blog-text[data-hasinah-page="privacy"]) .blog-title h1 {
+  margin: 0 !important;
+  color: #681c42;
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 800;
+  line-height: 1.5;
+}
+main .blog-text[data-hasinah-page="privacy"] {
+  box-sizing: border-box;
+  max-width: 960px;
+  margin: 0 auto 56px !important;
+  padding: 0 20px;
+  color: #30251e;
+}
+main .blog-text[data-hasinah-page="privacy"] .hasinah-policy-layout {
+  max-width: 920px;
+  margin-inline: auto;
+}
+main .blog-text[data-hasinah-page="privacy"] .hasinah-policy-intro:not(:empty) {
+  padding: 18px 22px;
+  margin-bottom: 18px;
+  border-radius: 12px;
+  background: #faf7f8;
+}
+main .blog-text[data-hasinah-page="privacy"] .hasinah-policy-layout details {
+  margin: 0 0 12px;
+  border-color: #eadfe4;
+  box-shadow: 0 2px 10px rgba(58, 19, 30, .035);
+}
+main .blog-text[data-hasinah-page="privacy"] .hasinah-policy-layout details[open] {
+  border-color: #d8bcc8;
+  box-shadow: 0 5px 18px rgba(92, 10, 29, .06);
+}
+main .blog-text[data-hasinah-page="privacy"] .hasinah-policy-layout summary {
+  min-height: 60px;
+  padding: 16px 22px;
+  background: #fbf8f9;
+  color: #681c42;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.65;
+}
+main .blog-text[data-hasinah-page="privacy"] .hasinah-policy-layout details[open] summary {
+  border-bottom: 1px solid #eadfe4;
+}
+main .blog-text[data-hasinah-page="privacy"] .hasinah-policy-layout details[open] summary::after {
+  content: '−';
+}
+main .blog-text[data-hasinah-page="privacy"] .hasinah-policy-content {
+  overflow-x: auto;
+  padding: 20px 24px 24px;
+  color: #30251e;
+  font-size: 16px;
+  line-height: 2;
+  overflow-wrap: anywhere;
+}
+main .blog-text[data-hasinah-page="privacy"] .hasinah-policy-content :is(p, ul, ol, blockquote) {
+  margin-block: 0 16px;
+}
+main .blog-text[data-hasinah-page="privacy"] .hasinah-policy-content :is(ul, ol) {
+  padding-inline-start: 26px;
+}
+main .blog-text[data-hasinah-page="privacy"] .hasinah-policy-content li {
+  margin-block: 7px;
+}
+main .blog-text[data-hasinah-page="privacy"] .hasinah-policy-content a {
+  color: #681c42;
+  text-underline-offset: 3px;
+}
+main .blog-text[data-hasinah-page="privacy"] .hasinah-policy-content :is(img, video, iframe) {
+  max-width: 100%;
+  height: auto;
+}
+@media (max-width: 767px) {
+  main section.blog:has(.blog-text[data-hasinah-page="privacy"]) .blog-title {
+    margin: 24px auto 18px !important;
+    padding: 0 16px;
+  }
+  main .blog-text[data-hasinah-page="privacy"] {
+    padding: 0 16px;
+    margin-bottom: 36px !important;
+  }
+  main .blog-text[data-hasinah-page="privacy"] .hasinah-policy-layout summary {
+    min-height: 56px;
+    padding: 14px 16px;
+    font-size: 16px;
+  }
+  main .blog-text[data-hasinah-page="privacy"] .hasinah-policy-content {
+    padding: 16px;
+    font-size: 15px;
+  }
+}

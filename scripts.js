@@ -947,7 +947,9 @@ var path;try{path=decodeURIComponent(location.pathname).replace(/\/+$/,'');}catc
 if(!/(?:\/pages\/(?:terms-and-conditions|115716|104519|سياسة-الاستخدام-والخصوصية)|\/blogs\/سياسة-الاستخدام-والخصوصية)$/.test(path))return;
 function text(n){return(n.textContent||'').replace(/\s+/g,' ').trim();}
 function init(){
-var source=document.querySelector('.blog-text');if(!source)return false;if(source.querySelector('.hasinah-policy-layout'))return true;
+var source=document.querySelector('.blog-text');if(!source)return false;
+if(path.endsWith('/سياسة-الاستخدام-والخصوصية'))source.setAttribute('data-hasinah-page','privacy');
+if(source.querySelector('.hasinah-policy-layout'))return true;
 if(!source.querySelector('h2,h3'))return false;
 var blocks=[];
 function collect(node){
