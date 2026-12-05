@@ -423,3 +423,8 @@ main .hasinah-returns-section.is-open .hasinah-returns-toggle::after{content:'âˆ
 main .hasinah-returns-page.is-ready .hasinah-returns-body{display:none}
 main .hasinah-returns-page.is-ready .hasinah-returns-section.is-open .hasinah-returns-body{display:block}
 @media(max-width:767px){main .hasinah-returns-trigger{min-height:56px;padding:14px 16px;font-size:16px}}
+
+/* Override the theme's generic h3 spacing inside return sections. */
+main .blog-text .hasinah-returns-page .hasinah-returns-heading{margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important}
+main .blog-text .hasinah-returns-page .hasinah-returns-body p{margin:0 0 14px!important}
+main .blog-text .hasinah-returns-page .hasinah-returns-body li{margin:7px 0!important}
