@@ -449,3 +449,7 @@ main .blog-text .hasinah-returns-header p{margin:0!important;color:#5b4c52;font-
 .hasinah-product-specifications>summary::after{content:'⌄';display:inline-block;flex:none;color:#681c42;font-size:22px;line-height:1;transition:transform .2s ease}
 .hasinah-product-specifications[open]>summary::after{transform:rotate(180deg)}
 .hasinah-product-specifications>.hasinah-product-specifications-content{position:static!important;inset:auto!important;max-width:100%;clear:both}
+
+/* The product form uses an ID, so target the actual Zid variant container. */
+#product-variants-options ul.product-card-opt-list--colors{display:flex!important;flex-wrap:nowrap!important;align-items:center;justify-content:flex-start;gap:6px;width:100%;max-width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;white-space:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#c9b8be transparent}
+#product-variants-options ul.product-card-opt-list--colors>li{flex:0 0 auto!important;white-space:nowrap;min-width:28px;text-align:center}
