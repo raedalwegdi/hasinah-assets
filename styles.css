@@ -1,0 +1,283 @@
+@import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css");
+
+/* Original style block 1 */
+a.logo img {
+    max-width: 60px;
+    max-height: 60px;
+}
+
+.product-item-out-of-stock {
+    filter: unset !important;
+}
+
+.product-item-out-of-stock a.btn.btn-primary.btn-product-card-out-of-stock.btn-addtocart {
+    background: #ff7878;
+    border-color: #ff7878;
+}
+@media (min-width: 576px) { 
+
+.product.border-bottom {
+    margin: 10px 0px;
+}
+
+.product.border-bottom .row.g-2.align-items-center {
+        justify-content: normal;
+        margin-bottom: 15px;
+}
+
+.img-thumbnail {
+    height: 100px;
+        border: 0;
+}
+
+.product.border-bottom .img {
+    display: flex;
+    justify-content: center;
+}
+
+.product.border-bottom .info {
+    display: flex;
+    justify-content: space-between;
+    align-content: center;
+    align-items: center;
+}
+
+.sm-search-div-pc {
+    width: 65%;
+}
+}
+@media (max-width: 576px) { 
+
+.img-thumbnail {
+    height: 45px;
+    border: 0;
+}
+
+
+ }
+ 
+ 
+
+tr, td {
+    border: 1px solid #eee;
+    text-align:center;
+}
+
+@media (min-width: 768px) {
+
+section.tp-video {
+    display: none;
+}
+}
+
+.tp-btn-black-outline:hover, .tp-btn-white-outline:hover {
+    background-color: #;
+    border-color: #ffffff;
+    color: var(--tp-white) !important;
+}
+
+/* Original style block 2 */
+.hasinah-mobile-footer{display:none}
+@media(max-width:767px){
+footer .tp-footer-area,footer .tp-footer-top,footer .tp-footer-bottom{background:#fff!important;color:#30251e!important}
+footer .tp-footer-top{padding:30px 0 0!important}
+footer .tp-footer-top>.container>.row{display:none!important}
+.hasinah-mobile-footer{display:block;direction:rtl;color:#30251e;padding:0 0 12px;font-size:14px;line-height:1.65}
+.hasinah-mobile-footer *{box-sizing:border-box}
+.hasinah-mobile-footer a{color:inherit!important;text-decoration:none!important}
+.hasinah-mobile-footer .hmf-brand{display:flex;align-items:center;gap:16px;padding:0 0 34px;border-bottom:1px solid #dedad5;margin-bottom:28px}
+.hasinah-mobile-footer .hmf-logo{width:34%;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.hasinah-mobile-footer .hmf-logo img{width:100%;max-width:150px;height:auto!important;max-height:80px;object-fit:contain}
+.hasinah-mobile-footer .hmf-description{margin:0;border-right:1px solid #b9956b;padding-right:16px;font-size:13px;line-height:1.75;text-align:right;flex:1}
+.hasinah-mobile-footer .hmf-title{display:flex;align-items:center;gap:12px;justify-content:center;font-size:19px;font-weight:700;margin:0 0 18px;color:#30251e}
+.hasinah-mobile-footer .hmf-title:before,.hasinah-mobile-footer .hmf-title:after{content:'';height:1px;background:#dedad5;flex:1}
+.hasinah-mobile-footer .hmf-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:30px}
+.hasinah-mobile-footer .hmf-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:110px;border:1px solid #dedad5;border-radius:13px;background:#fff;padding:14px 5px;text-align:center;font-size:13px;line-height:1.55;font-weight:400;transition:border-color .15s}
+.hasinah-mobile-footer .hmf-card:focus-visible{outline:2px solid #5c0a1d;outline-offset:2px}
+.hasinah-mobile-footer .hmf-card svg{width:27px;height:27px;flex:none;stroke:currentColor;fill:none;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+.hasinah-mobile-footer .hmf-socials{display:flex;align-items:center;justify-content:center;gap:20px;border-top:1px solid #dedad5;padding-top:24px;margin-top:2px}
+.hasinah-mobile-footer .hmf-socials a{display:flex;align-items:center;justify-content:center;min-width:25px;min-height:36px}
+.hasinah-mobile-footer .hmf-socials svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+footer .tp-footer-bottom{border-top:0!important;padding-top:16px!important}
+footer .tp-footer-locale{justify-content:center!important}
+footer .tp-footer-locale-btn{background:#5c0a1d!important;color:#fff!important;border:0!important;border-radius:10px!important;padding:12px 28px!important}
+footer .tp-footer-bottom-wrapper{justify-content:center!important;gap:20px!important}
+footer .tp-footer-copyright{color:#625b55!important;text-align:center!important;font-size:11px!important}
+@media(max-width:360px){.hasinah-mobile-footer .hmf-card{font-size:12px;min-height:106px}.hasinah-mobile-footer .hmf-socials{gap:16px}.hasinah-mobile-footer .hmf-description{font-size:12px}}
+}
+
+/* Original style block 3 */
+@media(max-width:767px){body footer{background:#fff!important;padding:0!important;border-radius:0!important}footer .tp-footer-area{border:0!important;border-radius:0!important;box-shadow:none!important}.hasinah-mobile-footer .hmf-socials{direction:ltr}}
+
+/* Original style block 4 */
+.hmf-socials i.fa-brands,.hmf-socials i.fa-solid,footer .tp-footer-social i.fa-brands{font-size:23px;line-height:1;color:#2b2b2b}.hmf-socials a{color:#2b2b2b!important}
+
+/* Original style block 5 */
+.hasinah-policy-layout{direction:rtl;text-align:right;line-height:1.9;font-size:16px}
+.hasinah-policy-layout>.hasinah-policy-intro{margin-bottom:20px}
+.hasinah-policy-layout .hasinah-policy-intro h1{font-size:24px;text-align:center;color:#741d3d;margin:6px 0 16px!important}
+.hasinah-policy-layout details{border:1px solid #e8dfe2;border-radius:12px;margin:12px 0;overflow:hidden;background:#fff}
+.hasinah-policy-layout summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;list-style:none;padding:16px;background:#fbf8f9;color:#741d3d;font-size:18px;font-weight:bold;text-decoration:none;line-height:1.7}
+.hasinah-policy-layout summary::-webkit-details-marker{display:none}
+.hasinah-policy-layout summary:after{content:'＋';flex:none;font-size:18px;font-weight:400}
+.hasinah-policy-layout summary:focus-visible{outline:2px solid #741d3d;outline-offset:-3px}
+.hasinah-policy-layout .hasinah-policy-content{padding:16px;color:inherit;font-size:16px;line-height:1.9}
+.hasinah-policy-layout .hasinah-policy-content p{margin:6px 0 12px}
+.hasinah-policy-layout .hasinah-policy-content ul,.hasinah-policy-layout .hasinah-policy-content ol{padding-inline-start:24px;margin:6px 0}
+.hasinah-policy-layout .hasinah-policy-content li{margin:6px 0}
+@media(max-width:575px){.hasinah-policy-layout summary{font-size:16px;padding:14px}.hasinah-policy-layout .hasinah-policy-content{font-size:15px;padding:14px}}
+
+/* Original style block 6 */
+.hmr-page{direction:rtl;text-align:center;max-width:1000px;margin:auto}.hmr-page h2,.hmr-page h3{color:#5c0a1d!important;font-weight:700!important;margin:22px 0 16px!important}.hmr-page>p{line-height:1.9;margin-bottom:16px!important}.hmr-gallery{columns:2;column-gap:18px;text-align:center}.hmr-gallery a{display:block;break-inside:avoid;border:1px solid #eadfe3;border-radius:14px;padding:12px;background:#fff;margin:0 0 18px;cursor:zoom-in}.hmr-gallery img{width:auto!important;max-width:100%!important;max-height:640px;object-fit:contain;margin:0 auto!important;border-radius:6px}.hmr-videos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.hmr-videos iframe{width:100%;height:350px;border:1px solid #eadfe3!important;border-radius:14px;background:#faf7f8}.hmr-lightbox{border:0;border-radius:14px;padding:40px 12px 12px;max-width:95vw;max-height:94vh;background:white}.hmr-lightbox::backdrop{background:rgba(0,0,0,.8)}.hmr-lightbox img{display:block;max-width:88vw;max-height:80vh;object-fit:contain}.hmr-lightbox button{position:absolute;top:4px;left:10px;border:0;background:white;color:#5c0a1d;font-size:26px;cursor:pointer}@media(max-width:767px){.hmr-gallery{columns:1}.hmr-videos{grid-template-columns:1fr}.hmr-videos iframe{height:390px}.hmr-page h2{font-size:23px!important}.hmr-page h3{font-size:20px!important}}
+
+/* Original style block 7 */
+#product-custom-user-option-fields:has(>input[name="تفصيل على مقاساتك"]){position:relative;background:#f8f5f0;border:1px solid #e7e3dd;border-radius:12px;padding:17px 18px;margin:18px 0;min-height:91px;box-sizing:border-box;direction:rtl;text-align:right}
+#product-custom-user-option-fields:has(>input[name="تفصيل على مقاساتك"])>label{display:block;margin:0 0 8px;padding-left:65px;font-size:16px;font-weight:700;line-height:1.6;color:#111}
+#product-custom-user-option-fields:has(>input[name="تفصيل على مقاساتك"]) .form-group{margin:0!important;padding:0!important}
+#product-custom-user-option-fields:has(>input[name="تفصيل على مقاساتك"]) .form-group>label{display:block;margin:0;cursor:pointer}
+#product-custom-user-option-fields:has(>input[name="تفصيل على مقاساتك"]) .checkbox-container{position:absolute!important;left:18px;top:23px;width:48px!important;height:28px!important;display:block!important;margin:0!important;padding:0!important}
+#product-custom-user-option-fields:has(>input[name="تفصيل على مقاساتك"]) .custom-checkbox-input{position:absolute!important;inset:0!important;width:48px!important;height:28px!important;margin:0!important;opacity:0!important;z-index:2;cursor:pointer}
+#product-custom-user-option-fields:has(>input[name="تفصيل على مقاساتك"]) .custom-checkmark{position:absolute!important;inset:0!important;width:48px!important;height:28px!important;border:0!important;border-radius:30px!important;background:#c8c4be!important;pointer-events:none}
+#product-custom-user-option-fields:has(>input[name="تفصيل على مقاساتك"]) .custom-checkmark:after{content:''!important;display:block!important;position:absolute!important;top:4px!important;right:4px!important;left:auto!important;width:20px!important;height:20px!important;border:0!important;border-radius:50%!important;background:#fff!important;transform:none!important;transition:right .15s}
+#product-custom-user-option-fields:has(>input[name="تفصيل على مقاساتك"]) input:checked+.custom-checkmark{background:#000!important}
+#product-custom-user-option-fields:has(>input[name="تفصيل على مقاساتك"]) input:checked+.custom-checkmark:after{right:24px!important}
+#product-custom-user-option-fields:has(>input[name="تفصيل على مقاساتك"]) input:focus-visible+.custom-checkmark{outline:2px solid #111;outline-offset:3px}
+#product-custom-user-option-fields:has(>input[name="تفصيل على مقاساتك"]) .custom-checkbox-label{display:block;font-size:14px;line-height:1.7;color:#555;padding-left:60px;margin:0!important}
+#product-custom-user-option-fields:has(>input[name="تفصيل على مقاساتك"]) .custom-checkbox-label>span:first-child{display:none}
+#product-custom-user-option-fields:has(>input[name="تفصيل على مقاساتك"]):has(input:checked){border-color:#999187}#product-custom-user-option-fields:has(>input[name="تفصيل على مقاساتك"]) .form-group,#product-custom-user-option-fields:has(>input[name="تفصيل على مقاساتك"]) .form-group>label{position:static!important}#product-custom-user-option-fields:has(>input[name="تفصيل على مقاساتك"]) .checkbox-container:has(input:checked) .custom-checkmark{background:#000!important}#product-custom-user-option-fields:has(>input[name="تفصيل على مقاساتك"]) .checkbox-container:has(input:checked) .custom-checkmark:after{right:24px!important}#product-custom-user-option-fields:has(>input[name="تفصيل على مقاساتك"])>label span{font-size:16px!important;font-weight:700!important}#product-custom-user-option-fields:has(>input[name="تفصيل على مقاساتك"]) .form-group label{position:static!important}
+
+/* Original style block 8 */
+#product-custom-user-option-fields:has(>input[name="تفصيل على مقاساتك"]){background:#fff!important;display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;padding-left:82px!important;min-height:76px!important}#product-custom-user-option-fields:has(>input[name="تفصيل على مقاساتك"])>label{display:inline-block!important;margin:0!important;padding:0!important;font-size:16px!important;flex:0 1 auto}#product-custom-user-option-fields:has(>input[name="تفصيل على مقاساتك"]) .form-group{display:inline-block!important;margin:0!important;flex:0 0 auto}#product-custom-user-option-fields:has(>input[name="تفصيل على مقاساتك"]) .custom-checkbox-label{padding:0!important;font-size:13px!important;color:#7b2943!important}#product-custom-user-option-fields:has(>input[name="تفصيل على مقاساتك"]) .custom-checkbox-label *{color:#7b2943!important;font-size:13px!important}#product-custom-user-option-fields:has(>input[name="تفصيل على مقاساتك"]) .checkbox-container{top:24px!important}#product-custom-user-option-fields:has(>input[name="تفصيل على مقاساتك"]) .custom-checkbox-label .riyal-svg{width:12px!important;height:13px!important}
+
+/* Original style block 9 */
+#product-custom-user-option-fields:has(>input[name="تفصيل على مقاساتك"]){display:flex!important;justify-content:flex-start!important;align-items:center!important;gap:12px!important}#product-custom-user-option-fields:has(>input[name="تفصيل على مقاساتك"])>label,#product-custom-user-option-fields:has(>input[name="تفصيل على مقاساتك"]) .form-group{width:auto!important;max-width:none!important;flex:0 0 auto!important;margin:0!important}#product-custom-user-option-fields:has(>input[name="تفصيل على مقاساتك"]) .form-group label{margin:0!important}#product-custom-user-option-fields:has(>input[name="تفصيل على مقاساتك"]) .custom-checkbox-label{display:inline!important}
+
+/* Original style block 10 */
+#product-custom-user-option-fields:has(>input[name="تفصيل على مقاساتك"]) .custom-checkbox-label > span:nth-child(2) > span:nth-child(3){color:#8B1E2D!important;font-size:16px!important;font-weight:800!important}
+
+/* Additional CSS supplied in chat for footer and content pages */
+.tp-footer-talk {
+    display: none;
+}
+
+.col-product-info .price-product .product-formatted-price {
+    color: #000000;
+}
+
+.product-box .tp-content-wrapper .tp-price-product .price-new {
+    color: #000000;
+}
+
+/* صفحات روابط التذييل */
+main section.blog:has(.blog-text:not([data-hasinah-policy-layout="ready"])) .blog-title {
+  max-width: 1080px;
+  margin-inline: auto;
+  text-align: center;
+}
+main section.blog:has(.blog-text:not([data-hasinah-policy-layout="ready"]) h1) .blog-title {
+  display: none;
+}
+main .blog-text:not([data-hasinah-policy-layout="ready"]) {
+  max-width: 1080px;
+  margin-inline: auto;
+  padding: 8px 20px 28px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #30251e;
+  font-size: 16px;
+  line-height: 2;
+  text-align: right;
+}
+main .blog-text:not([data-hasinah-policy-layout="ready"]) h1,
+main .blog-text:not([data-hasinah-policy-layout="ready"]) h2,
+main .blog-text:not([data-hasinah-policy-layout="ready"]) h3 {
+  color: #681c42;
+  font-weight: 700;
+  line-height: 1.55;
+}
+main .blog-text:not([data-hasinah-policy-layout="ready"]) h1 {
+  font-size: 30px;
+  text-align: center;
+  margin: 10px 0 26px !important;
+}
+main .blog-text:not([data-hasinah-policy-layout="ready"]) h2 {
+  font-size: 23px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e8dfe3;
+  margin: 32px 0 18px !important;
+}
+main .blog-text:not([data-hasinah-policy-layout="ready"]) h3 {
+  font-size: 19px;
+  padding: 13px 18px;
+  margin: 30px 0 16px !important;
+  background: #faf7f8;
+  border: 1px solid #eee5e9;
+  border-radius: 10px;
+}
+main .blog-text:not([data-hasinah-policy-layout="ready"]) h3 a {
+  text-decoration: none;
+}
+main .blog-text:not([data-hasinah-policy-layout="ready"]) p,
+main .blog-text:not([data-hasinah-policy-layout="ready"]) li,
+main .blog-text:not([data-hasinah-policy-layout="ready"]) p span {
+  color: #30251e !important;
+  font-size: 16px !important;
+  line-height: 2 !important;
+}
+main .blog-text:not([data-hasinah-policy-layout="ready"]) p {
+  margin: 0 0 16px !important;
+}
+main .blog-text:not([data-hasinah-policy-layout="ready"]) p:empty {
+  display: none;
+}
+main .blog-text:not([data-hasinah-policy-layout="ready"]) ul,
+main .blog-text:not([data-hasinah-policy-layout="ready"]) ol {
+  margin: 10px 0 24px;
+  padding-inline-start: 26px !important;
+  list-style-position: outside;
+}
+main .blog-text:not([data-hasinah-policy-layout="ready"]) ul { list-style-type: disc; }
+main .blog-text:not([data-hasinah-policy-layout="ready"]) ol { list-style-type: decimal; }
+main .blog-text:not([data-hasinah-policy-layout="ready"]) li {
+  display: list-item;
+  margin: 8px 0 !important;
+}
+main .blog-text:not([data-hasinah-policy-layout="ready"]) a {
+  color: #681c42;
+  text-underline-offset: 3px;
+}
+main .blog-text:not([data-hasinah-policy-layout="ready"]) a[href*="pr.hasinah.com"] {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 11px 24px;
+  color: #fff !important;
+  background: #681c42;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 700;
+}
+main .blog-text:not([data-hasinah-policy-layout="ready"]) img,
+main .blog-text:not([data-hasinah-policy-layout="ready"]) iframe,
+main .blog-text:not([data-hasinah-policy-layout="ready"]) video {
+  max-width: 100%;
+}
+main .blog-text:has(iframe):not([data-hasinah-policy-layout="ready"]) {
+  max-width: 1180px;
+}
+@media (max-width: 767px) {
+  main .blog-text:not([data-hasinah-policy-layout="ready"]) {
+    padding: 0 16px 28px;
+  }
+  main .blog-text:not([data-hasinah-policy-layout="ready"]) h1 { font-size: 24px; }
+  main .blog-text:not([data-hasinah-policy-layout="ready"]) h2 { font-size: 20px; }
+  main .blog-text:not([data-hasinah-policy-layout="ready"]) h3 {
+    font-size: 17px;
+    padding: 12px 14px;
+  }
+  main .blog-text:not([data-hasinah-policy-layout="ready"]) p,
+  main .blog-text:not([data-hasinah-policy-layout="ready"]) li,
+  main .blog-text:not([data-hasinah-policy-layout="ready"]) p span {
+    font-size: 15px !important;
+  }
+}
