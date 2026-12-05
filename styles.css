@@ -382,3 +382,32 @@ main .blog-text[data-hasinah-page="privacy"] .hasinah-policy-content :is(img, vi
     font-size: 15px;
   }
 }
+
+/* Return and exchange policy. Scoped to this page. */
+main section.blog:has(.hasinah-returns-page) .blog-title{display:none}
+main .blog-text:has(.hasinah-returns-page){box-sizing:border-box;max-width:1000px;margin-inline:auto;padding:24px 20px 56px;background:transparent}
+main .hasinah-returns-page{max-width:920px;margin-inline:auto;color:#30251e;text-align:right;line-height:1.9}
+main .hasinah-returns-page *{box-sizing:border-box}
+main .hasinah-returns-header{margin-bottom:24px;padding:28px 32px;border:1px solid #eadfe4;border-right:5px solid #681c42;border-radius:14px;background:#faf7f8}
+main .hasinah-returns-header h1{margin:0 0 8px!important;color:#681c42;font-size:clamp(25px,3vw,34px);font-weight:800;line-height:1.5;text-align:right}
+main .hasinah-returns-header p{margin:0!important;color:#5b4c52;font-size:16px;line-height:1.85}
+main .hasinah-returns-section{margin:0 0 12px;border:1px solid #eadfe4;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 2px 10px rgba(58,19,30,.035)}
+main .hasinah-returns-section[open]{border-color:#d8bcc8;box-shadow:0 5px 18px rgba(92,10,29,.06)}
+main .hasinah-returns-section summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding:16px 22px;list-style:none;cursor:pointer;background:#fbf8f9;color:#681c42;font-size:18px;font-weight:700;line-height:1.65}
+main .hasinah-returns-section summary::-webkit-details-marker{display:none}
+main .hasinah-returns-section summary:focus-visible{outline:2px solid #681c42;outline-offset:-3px}
+main .hasinah-returns-section[open] summary{border-bottom:1px solid #eadfe4}
+main .hasinah-returns-toggle{flex:none;font-size:20px;font-weight:400;line-height:1}
+main .hasinah-returns-section[open] .hasinah-returns-toggle{font-size:0}
+main .hasinah-returns-section[open] .hasinah-returns-toggle::after{content:'−';font-size:20px}
+main .hasinah-returns-body{overflow-x:auto;padding:20px 24px 24px;color:#30251e;font-size:16px;line-height:2;overflow-wrap:anywhere}
+main .hasinah-returns-body p{margin:0 0 14px!important;color:inherit!important;font-size:inherit!important;line-height:inherit!important}
+main .hasinah-returns-body p strong:not(:first-child){display:block;margin-top:12px}
+main .hasinah-returns-body strong{color:#681c42}
+main .hasinah-returns-body :is(ul,ol){margin:8px 0 16px;padding-inline-start:26px;list-style-position:outside}
+main .hasinah-returns-body ul{list-style-type:disc}
+main .hasinah-returns-body ol{list-style-type:decimal}
+main .hasinah-returns-body li{display:list-item;margin:7px 0;color:inherit!important;font-size:inherit!important;line-height:inherit!important}
+main .hasinah-returns-body a{color:#681c42;text-underline-offset:3px}
+main .hasinah-returns-body :is(img,iframe,video){max-width:100%}
+@media(max-width:767px){main .blog-text:has(.hasinah-returns-page){padding:12px 16px 36px}main .hasinah-returns-header{padding:20px;margin-bottom:18px}main .hasinah-returns-header h1{font-size:25px}main .hasinah-returns-header p{font-size:15px}main .hasinah-returns-section summary{min-height:56px;padding:14px 16px;font-size:16px}main .hasinah-returns-body{padding:16px;font-size:15px}}
