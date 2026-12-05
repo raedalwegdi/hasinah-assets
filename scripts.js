@@ -980,3 +980,32 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 /* Original script block 7 */
 (function(){function init(){if(!/\/pages\/(124557|اراء-العملاء)$/.test(decodeURIComponent(location.pathname)))return;var root=document.querySelector(".blog-text");if(!root||root.classList.contains("hmr-page"))return;root.classList.add("hmr-page");var photos=Array.from(root.querySelectorAll("a:has(img)")),frames=Array.from(root.querySelectorAll("iframe")),headings=root.querySelectorAll("h3");var gallery=document.createElement("div");gallery.className="hmr-gallery";photos.forEach(function(a){a.querySelector("img").loading="lazy";gallery.appendChild(a)});var videos=document.createElement("div");videos.className="hmr-videos";frames.forEach(function(f){f.loading="lazy";videos.appendChild(f)});var photoTitle=headings[1],videoTitle=headings[0];var hint=photoTitle.nextElementSibling;root.appendChild(photoTitle);if(hint)root.appendChild(hint);root.appendChild(gallery);root.appendChild(videoTitle);root.appendChild(videos);var dialog=document.createElement("dialog");dialog.className="hmr-lightbox";dialog.innerHTML="<button type=button aria-label=إغلاق>×</button><img alt=صورة_من_عميلات_حسينة>";document.body.appendChild(dialog);dialog.querySelector("button").onclick=function(){dialog.close()};dialog.onclick=function(e){if(e.target===dialog)dialog.close()};photos.forEach(function(a){a.onclick=function(e){e.preventDefault();dialog.querySelector("img").src=a.querySelector("img").src;dialog.showModal()}})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init()})();
 ;
+
+/* Return policy sections: content stays readable if JavaScript is unavailable. */
+(function () {
+  function initHasinahReturns() {
+    var page = document.querySelector('.hasinah-returns-page');
+    if (!page || page.classList.contains('is-ready')) return;
+    var sections = page.querySelectorAll('.hasinah-returns-section');
+    if (!sections.length) return;
+    sections.forEach(function (section, index) {
+      var trigger = section.querySelector('.hasinah-returns-trigger');
+      var body = section.querySelector('.hasinah-returns-body');
+      if (!trigger || !body) return;
+      body.id = body.id || 'hasinah-returns-body-' + index;
+      trigger.setAttribute('aria-controls', body.id);
+      trigger.setAttribute('aria-expanded', 'false');
+      trigger.addEventListener('click', function (event) {
+        event.preventDefault();
+        var open = section.classList.toggle('is-open');
+        trigger.setAttribute('aria-expanded', String(open));
+      });
+    });
+    page.classList.add('is-ready');
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initHasinahReturns);
+  } else {
+    initHasinahReturns();
+  }
+})();
