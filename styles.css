@@ -478,3 +478,8 @@ main .blog-text .hasinah-returns-header p{margin:0!important;color:#5b4c52;font-
 .products-details .hasinah-product-specifications[open]>summary::after{margin:6px 2px 0 0;transform:rotate(225deg)}
 .products-details .hasinah-product-specifications>.hasinah-product-specifications-content{position:static!important;box-sizing:border-box;max-width:100%;padding:16px 14px 20px;overflow-wrap:anywhere}
 @media(max-width:767px){.products-details .hasinah-product-specifications>summary{min-height:66px;padding:14px 12px!important;font-size:20px!important}.products-details .hasinah-product-specifications>.hasinah-product-specifications-content{padding:14px 12px 18px}}
+
+/* Match product section headings to the size guide title. */
+body[data-template="product_details"] #product-variants-options .product-card-opt-row>div>label::after,
+body[data-template="product_details"] .quantity-add-cart.column--quantity>label,
+body[data-template="product_details"] .hasinah-product-specifications>summary{font-size:17px!important;font-weight:800!important}
