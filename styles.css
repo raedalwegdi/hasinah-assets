@@ -411,3 +411,15 @@ main .hasinah-returns-body li{display:list-item;margin:7px 0;color:inherit!impor
 main .hasinah-returns-body a{color:#681c42;text-underline-offset:3px}
 main .hasinah-returns-body :is(img,iframe,video){max-width:100%}
 @media(max-width:767px){main .blog-text:has(.hasinah-returns-page){padding:12px 16px 36px}main .hasinah-returns-header{padding:20px;margin-bottom:18px}main .hasinah-returns-header h1{font-size:25px}main .hasinah-returns-header p{font-size:15px}main .hasinah-returns-section summary{min-height:56px;padding:14px 16px;font-size:16px}main .hasinah-returns-body{padding:16px;font-size:15px}}
+
+/* Zid-safe return policy headings and collapsible sections. */
+main .hasinah-returns-heading{margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;font-size:inherit!important;line-height:inherit!important}
+main .hasinah-returns-trigger{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding:16px 22px;background:#fbf8f9;color:#681c42!important;font-size:18px;font-weight:700;line-height:1.65;text-decoration:none!important;cursor:pointer}
+main .hasinah-returns-trigger:hover{background:#f7f0f3}
+main .hasinah-returns-trigger:focus-visible{outline:2px solid #681c42;outline-offset:-3px}
+main .hasinah-returns-section.is-open .hasinah-returns-heading{border-bottom:1px solid #eadfe4!important}
+main .hasinah-returns-section.is-open .hasinah-returns-toggle{font-size:0}
+main .hasinah-returns-section.is-open .hasinah-returns-toggle::after{content:'−';font-size:20px}
+main .hasinah-returns-page.is-ready .hasinah-returns-body{display:none}
+main .hasinah-returns-page.is-ready .hasinah-returns-section.is-open .hasinah-returns-body{display:block}
+@media(max-width:767px){main .hasinah-returns-trigger{min-height:56px;padding:14px 16px;font-size:16px}}
