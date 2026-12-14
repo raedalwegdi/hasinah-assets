@@ -1141,3 +1141,203 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arrangeHasinahReturns);
   else arrangeHasinahReturns();
 })();
+
+/* Hasinah: fix product-card gallery flicker + duplicate image (Shofy product-card-options.js)
+ *
+ * The theme's updateProductCardVariantDisplay() calls applyProductCardGallery(), which
+ * destroys the card Swiper and rebuilds every slide with innerHTML -> blank gap on mobile.
+ * For some variants it also uses the raw "full_size" image (up to ~2MB), whose URL differs
+ * from the resized URL already in the card, so the same picture is added twice.
+ *
+ * This wrapper:
+ *  1) swaps raw full_size URLs for the resized "large" URL (same one the card already uses);
+ *  2) if the variant's image is already in the card, updates the price only and slides to
+ *     that image instead of rebuilding the gallery;
+ *  3) if the variant has no image of its own, updates the price only (no rebuild);
+ *  4) if the variant image is new, keeps the current photo visible, downloads the new one
+ *     first, and only then lets the theme rebuild (then removes any repeated slide).
+ */
+(function () {
+  "use strict";
+
+  var FILE_RE = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.[a-z0-9]+/i;
+
+  function fileKey(url) {
+    var m = String(url || "").match(FILE_RE);
+    return m ? m[0].toLowerCase() : "";
+  }
+
+  function isRawMediaUrl(url) {
+    return /^https?:\/\/media\.zid\.store\//i.test(String(url || ""));
+  }
+
+  function fixImageObject(im) {
+    if (!im || !isRawMediaUrl(im.full_size)) return im;
+    var better = im.large || im.medium || im.small;
+    if (!better || isRawMediaUrl(better)) return im;
+    var copy = {};
+    for (var k in im) if (Object.prototype.hasOwnProperty.call(im, k)) copy[k] = im[k];
+    copy.full_size = better;
+    return copy;
+  }
+
+  function fixImageHolder(holder) {
+    if (!holder || !holder.image) return holder;
+    var fixed = fixImageObject(holder.image);
+    if (fixed === holder.image) return holder;
+    var copy = {};
+    for (var k in holder) if (Object.prototype.hasOwnProperty.call(holder, k)) copy[k] = holder[k];
+    copy.image = fixed;
+    return copy;
+  }
+
+  function fixVariant(v) {
+    if (!v) return v;
+    var copy = {};
+    for (var k in v) if (Object.prototype.hasOwnProperty.call(v, k)) copy[k] = v[k];
+    copy.main_image = fixImageHolder(v.main_image);
+    if (v.images && v.images.length) copy.images = v.images.map(fixImageHolder);
+    return copy;
+  }
+
+  function variantFirstKey(v) {
+    if (v && v.main_image && v.main_image.image) {
+      var im = v.main_image.image;
+      var k = fileKey(im.full_size || im.large || im.medium || im.small || im.thumbnail);
+      if (k) return k;
+    }
+    if (v && v.images && v.images.length && v.images[0].image) {
+      var im2 = v.images[0].image;
+      return fileKey(im2.full_size || im2.large || im2.medium || im2.small || im2.thumbnail);
+    }
+    return "";
+  }
+
+  function variantFirstUrl(v) {
+    var holder = (v && v.main_image) || (v && v.images && v.images[0]);
+    var im = holder && holder.image;
+    return im ? im.full_size || im.large || im.medium || im.small || im.thumbnail || "" : "";
+  }
+
+  function preload(url) {
+    return new Promise(function (resolve) {
+      if (!url) return resolve();
+      var img = new Image();
+      var done = function () {
+        if (img.decode) img.decode().then(resolve, resolve);
+        else resolve();
+      };
+      img.onload = done;
+      img.onerror = function () { resolve(); };
+      setTimeout(resolve, 8000); // never block forever
+      img.src = url;
+    });
+  }
+
+  function cardSwiperEl(box) {
+    return box.querySelector(".tp-image-product .product-card-images-swiper");
+  }
+
+  function cardImages(box) {
+    var swiperEl = cardSwiperEl(box);
+    if (swiperEl) return Array.prototype.slice.call(swiperEl.querySelectorAll(".swiper-slide img"));
+    return Array.prototype.slice.call(
+      box.querySelectorAll(".tp-image-product .box-img-product.img-1 img")
+    );
+  }
+
+  function imgUrl(img) {
+    return img.getAttribute("src") || img.currentSrc || img.src || "";
+  }
+
+  function slideTo(box, index) {
+    var swiperEl = cardSwiperEl(box);
+    var sw = swiperEl && swiperEl.swiper;
+    if (!sw) return;
+    try {
+      if (sw.params && sw.params.loop && typeof sw.slideToLoop === "function") sw.slideToLoop(index, 300);
+      else sw.slideTo(index, 300);
+    } catch (e) {}
+  }
+
+  function removeDuplicateSlides(box) {
+    var swiperEl = cardSwiperEl(box);
+    if (!swiperEl) return;
+    var seen = {};
+    var removed = false;
+    swiperEl.querySelectorAll(".swiper-wrapper > .swiper-slide:not(.swiper-slide-duplicate)").forEach(function (slide) {
+      var img = slide.querySelector("img");
+      var key = img ? fileKey(imgUrl(img)) : "";
+      if (!key) return;
+      if (seen[key]) {
+        slide.parentNode.removeChild(slide);
+        removed = true;
+      } else {
+        seen[key] = true;
+      }
+    });
+    if (removed && swiperEl.swiper) {
+      try { swiperEl.swiper.update(); } catch (e) {}
+    }
+  }
+
+  function wrap(original) {
+    var patched = function (productBox, variant, product) {
+      if (!productBox || !variant || !product) return original.apply(this, arguments);
+
+      var v = fixVariant(variant);
+      var key = variantFirstKey(v);
+
+      // Any newer selection cancels a pending gallery swap from an older one.
+      productBox.__hasinahGalleryToken = null;
+
+      // Variant has no image of its own: price only, keep the current gallery.
+      if (!key) return original.call(this, productBox, v, null);
+
+      // Variant image already in the card: price only, then move to that slide.
+      var imgs = cardImages(productBox);
+      for (var i = 0; i < imgs.length; i++) {
+        if (fileKey(imgUrl(imgs[i])) === key) {
+          var r = original.call(this, productBox, v, null);
+          if (i > 0) slideTo(productBox, i);
+          return r;
+        }
+      }
+
+      // New image: update the price now, keep the current photo on screen, download the new
+      // photo first and only then let the theme rebuild the gallery (no blank gap).
+      var self = this;
+      var token = {};
+      productBox.__hasinahGalleryToken = token;
+      var result = original.call(self, productBox, v, null);
+      preload(variantFirstUrl(v)).then(function () {
+        if (productBox.__hasinahGalleryToken !== token) return; // another option was picked meanwhile
+        original.call(self, productBox, v, product);
+        removeDuplicateSlides(productBox);
+      });
+      return result;
+    };
+    patched.__hasinahPatched = true;
+    return patched;
+  }
+
+  var NAME = "updateProductCardVariantDisplay";
+  var current = window[NAME];
+
+  if (typeof current === "function") {
+    if (!current.__hasinahPatched) window[NAME] = wrap(current);
+  } else {
+    // Theme script not loaded yet: patch it the moment the theme defines it.
+    var stored = current;
+    try {
+      Object.defineProperty(window, NAME, {
+        configurable: true,
+        enumerable: true,
+        get: function () { return stored; },
+        set: function (fn) {
+          stored = typeof fn === "function" && !fn.__hasinahPatched ? wrap(fn) : fn;
+        }
+      });
+    } catch (e) {}
+  }
+})();
